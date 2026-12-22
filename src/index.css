@@ -644,11 +644,11 @@ footer {
 .tech:nth-child(8) i {
   background: #805637;
 }
-.tech:nth-child(9) i {
+.tech:nth-child(10) i {
   background: #243042;
   font-size: 13px;
 }
-.tech:nth-child(10) i {
+.tech:nth-child(11) i {
   background: #111;
 }
 .tech:last-child i {
@@ -703,4 +703,9 @@ footer {
   .tech {
     font-size: 9pt;
   }
+}
+
+.tech:nth-child(9) i {
+  background: #b63432;
+  font-size: 13px;
 }

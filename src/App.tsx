@@ -222,13 +222,28 @@ export default function App() {
             "Tailwind CSS",
             "styled-components",
             "Zustand",
+            "TanStack Query",
             "AWS",
             "Codex",
             "Claude",
           ].map((s, i) => (
             <div key={s} className="tech">
               <i>
-                {["⚛", "TS", "JS", "</>", "≈", "sc", "Z", "aws", ">_", "✳"][i]}
+                {
+                  [
+                    "⚛",
+                    "TS",
+                    "JS",
+                    "</>",
+                    "≈",
+                    "sc",
+                    "Z",
+                    "TQ",
+                    "aws",
+                    ">_",
+                    "✳",
+                  ][i]
+                }
               </i>
               {s}
             </div>
