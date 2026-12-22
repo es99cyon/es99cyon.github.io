@@ -20,31 +20,40 @@ const icon = (n: string) => (
 const github = "https://github.com/es99cyon",
   email = "ey1114s@gmail.com";
 const jobs = [
+  ["올받음", "프론트엔드 개발자", "재직 중"],
   ["Memovie", "프론트엔드 개발자", "2021.07 – 2022.07"],
   ["GmateSYStems", "시스템 엔지니어", "2018.07 – 2019.04"],
 ];
-const items = [
+const workProjects = [
   [
-    "카카오 메시지 기능 개선",
-    "고객이 메시지 사용 중 겪은 불편을 바탕으로 기존 기능을 수정하고 요청한 기능을 추가했습니다.",
-    "",
+    "올받음 · 전자서명",
+    "전자서명 문서 편집과 서명 화면을 개발하고 있습니다. 임시 저장한 문서를 다시 열어 작업을 이어갈 수 있도록 했습니다. 담당자는 사건별 서명 이력을 조회하고 요청 상태별로 문서를 걸러 볼 수 있습니다.",
   ],
   [
-    "홈페이지 전반 개선",
-    "홈페이지를 이용할 때 불편했던 부분을 찾아 화면과 기능을 전반적으로 개선했습니다.",
-    "",
+    "올받음 · 상담 접수와 관리자 채팅",
+    "상담 접수를 여섯 가지 유형으로 나누고, 일부 질문에만 답한 고객도 상담을 이어갈 수 있게 했습니다. 관리자는 채팅에서 전달받은 첨부 파일을 확인하고 접수 내용을 이어서 등록할 수 있습니다.",
+  ],
+  [
+    "올받음 · 안건 검토와 투표",
+    "초대 알림에서 해당 안건을 바로 열어 자료를 검토하고, 투표할 때 의견을 선택적으로 남길 수 있도록 구현했습니다.",
+  ],
+];
+const personalProjects = [
+  [
+    "랜덤 타워 디펜스",
+    "무작위로 주어지는 타워를 어디에 배치할지 판단하며 적의 공격을 막는 전략 게임입니다.",
+  ],
+  [
+    "모의매매",
+    "가상 자금으로 매수와 매도를 연습하고, 거래에 따라 보유 자산이 어떻게 달라지는지 확인하는 프로젝트입니다.",
   ],
   [
     "Momentum 대시보드",
-    "시계와 날씨, 할 일 목록을 한 화면에 구성했습니다. 할 일을 추가하거나 삭제하면 변경 사항을 브라우저에 저장합니다.",
-    "javascript-momentum",
-    "JavaScript",
+    "날씨와 시계, 할 일 목록을 한 화면에 모았습니다. 할 일은 브라우저에 저장해 다시 열어도 그대로 남습니다.",
   ],
   [
-    "React 로그인 화면",
-    "Material UI의 입력 필드, 체크박스, 버튼을 조합해 이메일과 비밀번호로 로그인하는 화면을 구현했습니다.",
-    "reactMui",
-    "React · TypeScript · MUI",
+    "개발자 포트폴리오",
+    "React와 TypeScript로 만든 이 사이트입니다. 모바일에서는 한 열로 읽고, 인쇄할 때는 전체 경력을 한 장에 볼 수 있도록 구성했습니다.",
   ],
 ];
 const tabs = ["전체", "경력", "실무 프로젝트", "개인 프로젝트"];
@@ -121,7 +130,7 @@ export default function App() {
         <div className="cover" style={{ backgroundImage: "url(./sea.png)" }} />
         <div className="bio">
           <div className="actions">
-            <img src="./dm.jpg" alt="김동민" />
+            <img src="./dongmin.jpg" alt="김동민" />
             <a
               className="outline"
               href={github}
@@ -140,10 +149,13 @@ export default function App() {
             <span>5년차</span> 프론트엔드 개발자
           </h2>
           <p>
-            시스템 엔지니어로 시작해 프론트엔드 개발자가 되었습니다.
+            저는 화면을 설계할 때 “여기서 멈췄다가 돌아오면 어디서부터 다시 해야
+            할까?”를 먼저 생각합니다. 올받음에서 상담 접수와 전자서명을 만들며,
+            작성한 내용을 잃지 않고 다음 단계로 넘어갈 수 있도록 작업 흐름을
+            다듬고 있습니다.
             <br />
-            사용자가 겪는 불편을 찾고, React와 TypeScript로 쓰기 편한 화면을
-            만듭니다.
+            일상에서 궁금한 건 직접 만들어 봅니다. 게임의 전략부터 모의매매의
+            자산 변화까지, 화면에서 결과를 확인하는 과정을 좋아합니다.
           </p>
           <div className="meta">
             <a href={github}>{icon("link")}github.com/es99cyon</a>
@@ -183,28 +195,12 @@ export default function App() {
               {icon(n === 2 ? "job" : "code")}
               {tabs[n]}
             </h2>
-            {items
-              .slice(n === 2 ? 0 : 2, n === 2 ? 2 : 4)
-              .map(([name, desc, url, tech]) => (
-                <div className="project" key={name}>
-                  <h3>
-                    {url ? (
-                      <a
-                        href={github + "/" + url}
-                        target="_blank"
-                        rel="noreferrer"
-                      >
-                        {name}
-                        {icon("out")}
-                      </a>
-                    ) : (
-                      name
-                    )}
-                  </h3>
-                  <p>{desc}</p>
-                  {tech && <small>{tech}</small>}
-                </div>
-              ))}
+            {(n === 2 ? workProjects : personalProjects).map(([name, desc]) => (
+              <div className="project" key={name}>
+                <h3>{name}</h3>
+                <p>{desc}</p>
+              </div>
+            ))}
           </section>
         ))}
       </main>
@@ -216,11 +212,17 @@ export default function App() {
             "TypeScript",
             "JavaScript",
             "HTML5 · CSS3",
-            "Sass",
+            "Tailwind CSS",
+            "styled-components",
+            "Zustand",
             "AWS",
+            "Codex",
+            "Claude",
           ].map((s, i) => (
             <div key={s} className="tech">
-              <i>{["⚛", "TS", "JS", "</>", "S", "aws"][i]}</i>
+              <i>
+                {["⚛", "TS", "JS", "</>", "≈", "sc", "Z", "aws", ">_", "✳"][i]}
+              </i>
               {s}
             </div>
           ))}
